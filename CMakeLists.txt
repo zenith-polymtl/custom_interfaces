@@ -58,6 +58,7 @@ set(msg_files
   "msg/Deer.msg"
   "msg/DeerCluster.msg"
   "msg/DeerClusterArray.msg"
+  "msg/DetectionOverlay.msg"
 )
 
 

@@ -55,6 +55,9 @@ set(msg_files
   "msg/MissionGeometry.msg"
   "msg/AircraftSummary.msg"
   "msg/TrafficSummary.msg"
+  "msg/Deer.msg"
+  "msg/DeerCluster.msg"
+  "msg/DeerClusterArray.msg"
 )
 
 
@@ -63,6 +66,7 @@ set(srv_files
   "srv/ConvertGpsToLocal.srv"
   "srv/LocateTarget.srv"
   "srv/ConvertCamDistToLocalDist.srv"
+  "srv/ReviewDeer.srv"
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}

@@ -5,4 +5,4 @@ uint32 image_width       # taille de l'image analysée (px) : le rapport largeur
 uint32 image_height
 float32[] boxes          # 4 valeurs par détection, normalisées de 0 à 1 : centre x, centre y, largeur, hauteur
 float32[] scores         # un score par détection, dans le même ordre
-bool paused              # true : détections suspendues (zoom au-dessus de max_zoom), boxes vide
+bool paused              # true : détections suspendues (zoom au-dessus de max_zoom, ou zoom en cours depuis moins de zoom_settle_s), boxes vide

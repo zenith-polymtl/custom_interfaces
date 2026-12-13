@@ -1,5 +1,6 @@
-# État du gimbal D80, publié par gimbal_target (hexa_ws gimbal_driver) sur GIMBAL_STATE à 2 Hz
-std_msgs/Header header
+# État du gimbal D80, publié par gimbal_mavros (hexa_ws gimbal_driver) sur GIMBAL_STATE à chaque attitude
+# reçue (20 Hz au plus ; 2 Hz par gimbal_target)
+std_msgs/Header header   # stamp = heure de la mesure de l'attitude (gimbal_mavros) : à interpoler à l'heure d'une image
 bool connected      # true quand le D80 répond
 string mode         # mode du D80 (angle_control, head_lock...)
 float32 pitch       # deg, + = vers le haut

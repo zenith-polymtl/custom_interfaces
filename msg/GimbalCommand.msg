@@ -1,4 +1,5 @@
-# Ordre pour le gimbal, publié par gimbal_rc_interface sur GIMBAL_CMD
+# Ordre pour le gimbal, lu par gimbal_mavros. Publié par gimbal_rc_interface (manette) sur GIMBAL_CMD,
+# et par l'écran vidéo de l'UI sur GIMBAL_GCS_CMD ; la manette est prioritaire.
 std_msgs/Header header
 
 uint8 ACTION_NONE=0

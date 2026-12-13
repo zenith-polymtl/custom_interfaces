@@ -1,0 +1,7 @@
+# Décision de l'opérateur sur un cerf (gcs_ui, GCS_REVIEW_DEER), tenue par deer_review au sol.
+uint32 deer_id
+string decision       # 'validated', 'rejected' ou 'pending' (annuler)
+string tag            # tag corrigé, gardé avec 'validated' ; '' : inchangé
+---
+bool success
+string message

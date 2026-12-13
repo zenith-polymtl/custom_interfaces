@@ -30,6 +30,7 @@ set(msg_files
   "msg/GimbalState.msg"
   "msg/GimbalCommand.msg"
   "msg/GimbalTarget.msg"
+  "msg/GimbalPing.msg"
   "msg/SceneFrame.msg"
   "msg/ServoControl.msg"
   "msg/MissionState.msg"
@@ -54,6 +55,10 @@ set(msg_files
   "msg/MissionGeometry.msg"
   "msg/AircraftSummary.msg"
   "msg/TrafficSummary.msg"
+  "msg/Deer.msg"
+  "msg/DeerCluster.msg"
+  "msg/DeerClusterArray.msg"
+  "msg/DetectionOverlay.msg"
 )
 
 
@@ -62,6 +67,7 @@ set(srv_files
   "srv/ConvertGpsToLocal.srv"
   "srv/LocateTarget.srv"
   "srv/ConvertCamDistToLocalDist.srv"
+  "srv/ReviewDeer.srv"
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}

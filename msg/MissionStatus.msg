@@ -24,3 +24,6 @@ float32 distance_remaining_m  # jusqu'à l'entrée dans la zone de recherche, m 
 float32 search_reached_s      # du décollage à l'entrée dans la zone de recherche, s ; 0 tant qu'on n'y est pas
 float32 elapsed_s             # depuis le décollage, s ; 0 avant ; figé à l'atterrissage (désarmement)
 float32 window_remaining_s    # temps restant dans la fenêtre de vol, s
+string rc_nav_mode            # Tâche 1 : position de l'interrupteur de mode de la manette du pilote (topics.RC_NAV_MODE),
+                              # nom du NavMode demandé (RETURN, PILOT, LAPS) ; '' si rien de récent (manette muette)
+string nav_note               # Tâche 1 : pourquoi le mode demandé n'est pas le mode actif (state_machine_t1, topics.NAV_NOTE) ; '' sinon

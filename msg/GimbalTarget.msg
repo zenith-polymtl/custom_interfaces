@@ -1,4 +1,4 @@
-# Consigne du gimbal, publiée par le clavier du portable (gcs_ws gimbal_keyboard) sur GIMBAL_GCS_TARGET,
+# Consigne du gimbal, publiée autrefois par le clavier du portable (gimbal_keyboard, retiré le 2026-12-11) sur GIMBAL_GCS_TARGET,
 # republiée à 10 Hz même immobile ; appliquée par gimbal_target (hexa_ws gimbal_driver) au mount d'ArduPilot.
 # Trois modes, par ordre de priorité : neutral, rate_mode, sinon cible absolue (pitch, yaw).
 std_msgs/Header header

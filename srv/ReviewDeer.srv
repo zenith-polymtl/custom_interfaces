@@ -1,0 +1,15 @@
+# Décision de l'opérateur sur un cerf (gcs_ui, GCS_REVIEW_DEER), tenue par deer_review au sol.
+# Les décisions suivent la position du cerf, pas son numéro : deer_feed peut renuméroter.
+# decision :
+#   'validated'       confirmé, avec ou sans tag (tag '' : inchangé)
+#   'rejected'        fausse détection ou doublon
+#   'pending'         non revu : annule une décision
+#   'tag'             pose le tag (même vide, pour l'effacer) ; un tag posé confirme le cerf
+#   'reject_pending'  rejette tous les cerfs non revus (deer_id ignoré)
+#   'undo'            annule la dernière décision (deer_id ignoré)
+uint32 deer_id        # numéro actuel du cerf (GCS_CLUSTERS)
+string decision
+string tag            # 2 caractères A-Z ou 0-9, ou ''
+---
+bool success
+string message

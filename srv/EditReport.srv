@@ -1,0 +1,10 @@
+# Modification du rapport de la Tâche 1 par l'opérateur (gcs_ui, GCS_EDIT_REPORT), tenue par report_builder au sol.
+string action         # 'add_anomaly', 'remove_anomaly', 'set_text', 'reset_text', 'count_pending' ou 'submit'
+string kind           # add_anomaly : 'hat', 'cap', 'sunglasses', 'bandana', 'collar', 'vest', 'cooler' ou 'other'
+string text           # add_anomaly 'other' : la phrase, en anglais ; set_text : le texte complet du fichier
+uint32 deer_id        # add_anomaly : numéro actuel du cerf porteur, 0 : aucun
+uint32 index          # remove_anomaly : rang de l'anomalie dans ReportStatus (0 : la première)
+bool flag             # count_pending : les cerfs non revus comptent ; submit : remettre malgré les avertissements
+---
+bool success
+string message

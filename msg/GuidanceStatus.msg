@@ -17,6 +17,7 @@ uint8 state              # constante ci-dessus
 float32 progress_m       # abscisse du drone sur la référence
 float32 length_m         # longueur de la référence
 float32 cross_track_m    # écart latéral à la référence, signé (gauche positif)
-uint32 gates_passed      # nombre de portes passées dans la tolérance, depuis le début de l'intention
+uint32 gates_passed      # nombre de portes passées à l'extérieur du WP, dans l'ordre, depuis le début de l'intention
+uint32 gates_missed      # nombre de portes manquées (passées à l'intérieur, ou sautées) : le parcours est incomplet
 uint8 threats            # avions qui menacent
 float32 min_margin_m     # marge prédite au cylindre le plus proche ; négative : dedans

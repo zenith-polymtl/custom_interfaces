@@ -1,5 +1,5 @@
 # Où aller (topics.NAV_INTENT) : une référence que guidance suit et dont elle s'écarte seulement pour
-# éviter le trafic. Publiée par laps_nav, search_nav et return_nav, une fois par chemin, en QoS fiable et
+# éviter le trafic. Publiée par laps_nav, search_nav, return_nav et goto_nav, une fois par chemin, en QoS fiable et
 # latched (transient local, profondeur 1). Un nouveau chemin porte un nouvel intent_id : guidance repart
 # alors de la projection du drone sur lui. Republier le même intent_id ne change rien. À la fin de la
 # référence, guidance tient le dernier point à vitesse nulle et publie GuidanceStatus.DONE.

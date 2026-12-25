@@ -2,7 +2,8 @@
 # reçue (20 Hz au plus ; 2 Hz par gimbal_target)
 std_msgs/Header header   # stamp = heure de la mesure de l'attitude (gimbal_mavros) : à interpoler à l'heure d'une image
 bool connected      # true quand le D80 répond
-string mode         # mode du D80 (angle_control, head_lock...)
+string mode         # gimbal_mavros : target (cap verrouillé), track_point (suit un point au sol), track_wait (suivi
+                    # activé, pas encore de point), neutral, retract, no_attitude
 float32 pitch       # deg, + = vers le haut
 float32 yaw         # deg par rapport au drone, + = vers la gauche
 float32 roll        # deg

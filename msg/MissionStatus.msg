@@ -13,6 +13,7 @@ string PHASE_LAPS = "laps_nav"          # NavMode LAPS
 string PHASE_SEARCH = "search_nav"      # NavMode SEARCH
 string PHASE_RETURN = "return_nav"      # NavMode RETURN
 string PHASE_PILOT = "pilot"            # NavMode PILOT
+string PHASE_GOTO = "goto_nav"          # NavMode GOTO (« va là »)
 # Phases de la Tâche 2 (state machine T2, à venir) : takeoff, search_animal, attach_tracker, move_away,
 # tracking, search_samples, collect_deliver, landing (les noms que l'UI attend).
 

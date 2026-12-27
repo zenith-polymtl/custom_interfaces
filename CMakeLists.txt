@@ -62,6 +62,7 @@ set(msg_files
   "msg/DeerCluster.msg"
   "msg/DeerClusterArray.msg"
   "msg/DetectionOverlay.msg"
+  "msg/ReportPart.msg"
   "msg/ReportStatus.msg"
 )
 

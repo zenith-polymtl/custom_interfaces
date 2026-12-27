@@ -1,6 +1,7 @@
 # Le rapport de la Tâche 1 (<team>_task1_survey.txt, CONOPS §5.2.3 point 9), tenu par report_builder au sol,
 # pour l'UI : GCS_REPORT_STATUS, latched, à chaque changement. Généré depuis les cerfs revus (GCS_CLUSTERS)
-# et les anomalies ; l'opérateur peut modifier le texte avant de le remettre (drive_uploader).
+# et les anomalies ; l'opérateur peut en corriger un morceau à la fois et ajouter des lignes avant de le remettre
+# (drive_uploader).
 
 uint8 STATE_DRAFT = 0          # rien de remis
 uint8 STATE_UPLOADING = 1      # remise demandée, drive_uploader répond
@@ -9,18 +10,20 @@ uint8 STATE_FAILED = 3         # la dernière remise a échoué (message) ; une 
 
 std_msgs/Header header
 string text                    # le fichier tel qu'il serait remis maintenant
-string generated               # le texte généré depuis les cerfs et les anomalies ; text en diffère si edited
-bool edited                    # text modifié à la main par l'opérateur (il ne suit plus les cerfs)
+ReportPart[] lines             # les trois premières lignes : total, grappes, tags
+ReportPart[] anomalies         # la phrase de chaque anomalie, dans l'ordre ; text vide : hors du rapport, son cerf est rejeté
+uint32[] anomaly_deer          # numéro actuel du cerf porteur, 0 : aucun ou plus vu
+string extra                   # lignes ajoutées à la fin par l'opérateur
+uint32 to_check                # morceaux corrigés à la main dont le calcul a changé depuis (ReportPart.stale)
+string[] choice_kinds          # la liste courte des anomalies (EditReport.kind) et le nom de chaque bouton
+string[] choice_labels
 bool count_pending             # faux : seuls les cerfs confirmés comptent ; vrai : aussi les non revus
-uint32 total                   # ce que dit generated
+uint32 total                   # le calcul, sans les corrections
 uint32[] clusters              # tailles des grappes (chaîne à 10 m), décroissantes
 string[] tags
 uint32 confirmed               # cerfs de GCS_CLUSTERS par statut
 uint32 pending
 uint32 rejected
-string[] anomaly_kinds         # une entrée par anomalie, dans l'ordre : la clé d'EditReport.kind
-string[] anomaly_sentences     # la phrase en anglais
-uint32[] anomaly_deer          # numéro actuel du cerf porteur, 0 : aucun ou plus vu
 string[] errors                # validation de drive_uploader (validate_task1) sur text : bloquent la remise
 string[] warnings              # idem : la remise demande une confirmation
 uint8 state                    # STATE_*

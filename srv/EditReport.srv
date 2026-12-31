@@ -1,9 +1,13 @@
 # Modification du rapport de la Tâche 1 par l'opérateur (gcs_ui, GCS_EDIT_REPORT), tenue par report_builder au sol.
-string action         # 'add_anomaly', 'remove_anomaly', 'set_text', 'reset_text', 'count_pending' ou 'submit'
-string kind           # add_anomaly : 'hat', 'cap', 'sunglasses', 'bandana', 'collar', 'vest', 'cooler' ou 'other'
-string text           # add_anomaly 'other' : la phrase, en anglais ; set_text : le texte complet du fichier
+# Une correction ne porte que sur un morceau (ReportPart) ; le reste du rapport continue de suivre les cerfs.
+string action         # 'add_anomaly', 'remove_anomaly', 'set_sentence', 'set_line', 'set_extra', 'count_pending' ou 'submit'
+string kind           # add_anomaly : une clé de ReportStatus.choice_kinds, ou 'other' (texte libre)
+string text           # add_anomaly 'other' : la fin de la phrase (« is wearing boots »), ou une phrase entière, en anglais ;
+                      # set_sentence, set_line : le texte corrigé, '' : revenir au calcul ; set_extra : toutes les lignes ajoutées ;
+                      # submit : le texte affiché, refusé s'il a changé entre-temps ('' : pas vérifié)
+string basis          # set_sentence, set_line : le texte calculé (ReportPart.generated) que l'opérateur avait sous les yeux
 uint32 deer_id        # add_anomaly : numéro actuel du cerf porteur, 0 : aucun
-uint32 index          # remove_anomaly : rang de l'anomalie dans ReportStatus (0 : la première)
+uint32 index          # remove_anomaly, set_sentence : rang de l'anomalie ; set_line : 0 total, 1 grappes, 2 tags
 bool flag             # count_pending : les cerfs non revus comptent ; submit : remettre malgré les avertissements
 ---
 bool success

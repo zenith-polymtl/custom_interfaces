@@ -8,6 +8,7 @@ uint8 LAPS = 1
 uint8 SEARCH = 2
 uint8 RETURN = 3
 uint8 PILOT = 4
+uint8 GOTO = 5      # « va là » : trajet vers le point visé par la nacelle, demandé par goto_nav, jamais par l'interrupteur
 
 std_msgs/Header header
 uint8 mode          # constante ci-dessus
